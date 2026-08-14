@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Free Pain Advice Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #64748b;
+      --primary: #0ea5e9;
+      --primary-hover: #0284c7;
+      --primary-soft: #e0f2fe;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+      --radius: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .progress-bar {
+      width: 80px;
+      height: 4px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 99px;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ===== MAIN ===== */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 20px 100px;
+      max-width: 560px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px 24px;
+      animation: fadeUp 0.35s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+
+    /* Options */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 16px 18px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+
+    .option-btn:active {
+      transform: translateY(0);
+    }
+
+    .option-btn svg {
+      width: 18px;
+      height: 18px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      margin-left: 12px;
+      transition: color 0.2s;
+    }
+
+    .option-btn:hover svg {
+      color: var(--primary);
+    }
+
+    /* Result state */
+    .result-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: white;
+      font-size: 26px;
+    }
+
+    .result-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .result-message {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .pdf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+    }
+
+    .pdf-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
+    }
+
+    .pdf-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Loading */
+    .loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 60px 20px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Error */
+    .error {
+      text-align: center;
+      padding: 40px 20px;
+      color: #dc2626;
+    }
+
+    /* ===== FOOTER NAV ===== */
+    .footer-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      gap: 12px;
+      max-width: 560px;
+      margin: 0 auto;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-back {
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-back:not(:disabled):hover {
+      background: #f1f5f9;
+    }
+
+    .btn-restart {
+      background: var(--bg);
+      color: var(--text-secondary);
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+    }
+
+    .btn-restart:hover {
+      background: #f1f5f9;
+      color: var(--text);
+    }
+
+    /* Disclaimer */
+    .disclaimer {
+      margin-top: 28px;
+      padding: 14px 16px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: #92400e;
+      line-height: 1.5;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 480px) {
+      .question-text {
+        font-size: 20px;
+      }
+      .card {
+        padding: 24px 18px;
+      }
+      .main {
+        padding: 20px 16px 100px;
+      }
+    }
+
+    /* Hide elements when not needed */
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">+</div>
+      <span>Free Pain Advice</span>
+    </div>
+    <div class="progress-wrap">
+      <span id="step-label">Step 1</span>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 20%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="main">
+    <div id="app">
+      <div class="loading">
+        <div class="spinner"></div>
+        <span>Loading your guide…</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer navigation -->
+  <div class="footer-nav" id="footer-nav">
+    <button class="nav-btn btn-back" id="btn-back" disabled>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Back
+    </button>
+    <button class="nav-btn btn-restart" id="btn-restart">
+      Start Over
+    </button>
+  </div>
+
+  <script>
+    // ========== CONFIG ==========
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1AytlWA1oeXlny_0liQl7NNq96fv1Hiv8sTxtEm3WTCE/gviz/tq?tqx=out:csv&sheet=Data";
+
+    // ========== STATE ==========
+    let nodes = {};          // NodeID → node object
+    let history = ["start"]; // stack of visited NodeIDs
+    let currentId = "start";
+
+    // ========== HELPERS ==========
+    function parseCSV(text) {
+      const rows = [];
+      let current = [];
+      let inQuotes = false;
+      let field = "";
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"' && inQuotes && next === '"') {
+          field += '"';
+          i++;
+        } else if (char === '"') {
+          inQuotes = !inQuotes;
+        } else if (char === ',' && !inQuotes) {
+          current.push(field);
+          field = "";
+        } else if ((char === '\n' || char === '\r') && !inQuotes) {
+          if (field || current.length) {
+            current.push(field);
+            rows.push(current);
+          }
+          current = [];
+          field = "";
+          if (char === '\r' && next === '\n') i++;
+        } else {
+          field += char;
+        }
+      }
+      if (field || current.length) {
+        current.push(field);
+        rows.push(current);
+      }
+      return rows;
+    }
+
+    function buildNodes(rows) {
+      if (rows.length < 2) return {};
+
+      const headers = rows[0].map(h => h.trim().replace(/^"|"$/g, ""));
+      const data = {};
+
+      for (let i = 1; i < rows.length; i++) {
+        const row = rows[i];
+        if (!row[0]) continue;
+
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = (row[idx] || "").trim().replace(/^"|"$/g, "");
+        });
+
+        const id = obj.NodeID;
+        if (!id) continue;
+
+        // Merge options if multiple rows share the same NodeID (e.g. start)
+        if (!data[id]) {
+          data[id] = {
+            id,
+            type: obj.Type || "question",
+            question: obj.QuestionText || "",
+            options: [],
+            pdf: obj.PDFLink || "",
+            resultTitle: obj.ResultTitle || "",
+            resultMessage: obj.ResultMessage || ""
+          };
+        }
+
+        // Collect options 1-5
+        for (let n = 1; n <= 5; n++) {
+          const text = obj[`Option${n}Text`];
+          const next = obj[`Option${n}Next`];
+          if (text && next) {
+            // Avoid duplicates
+            if (!data[id].options.some(o => o.text === text)) {
+              data[id].options.push({ text, next });
+            }
+          }
+        }
+
+        // Prefer non-empty question / result fields
+        if (obj.QuestionText) data[id].question = obj.QuestionText;
+        if (obj.PDFLink) data[id].pdf = obj.PDFLink;
+        if (obj.ResultTitle) data[id].resultTitle = obj.ResultTitle;
+        if (obj.ResultMessage) data[id].resultMessage = obj.ResultMessage;
+        if (obj.Type) data[id].type = obj.Type;
+      }
+
+      return data;
+    }
+
+    // ========== RENDER ==========
+    function render() {
+      const app = document.getElementById("app");
+      const node = nodes[currentId];
+
+      if (!node) {
+        app.innerHTML = `<div class="error">Something went wrong. Please start over.</div>`;
+        return;
+      }
+
+      // Update progress
+      const step = history.length;
+      document.getElementById("step-label").textContent = `Step ${step}`;
+      const progress = Math.min(20 + (step - 1) * 30, 100);
+      document.getElementById("progress-fill").style.width = progress + "%";
+
+      // Back button
+      document.getElementById("btn-back").disabled = history.length <= 1;
+
+      if (node.type === "result") {
+        app.innerHTML = `
+          <div class="card">
+            <div class="result-icon">✓</div>
+            <h1 class="result-title">${escapeHtml(node.resultTitle || "Your Free Guide")}</h1>
+            <p class="result-message">${escapeHtml(node.resultMessage || "Here is a free resource tailored to your symptoms.")}</p>
+            <a class="pdf-btn" href="${escapeHtml(node.pdf)}" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              Download Free PDF Guide
+            </a>
+            <div class="disclaimer">
+              <strong>Important:</strong> This tool provides general educational information only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider for personal medical concerns.
+            </div>
+          </div>
+        `;
+      } else {
+        const optionsHtml = node.options.map(opt => `
+          <button class="option-btn" data-next="${escapeHtml(opt.next)}">
+            <span>${escapeHtml(opt.text)}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        `).join("");
+
+        app.innerHTML = `
+          <div class="card">
+            <div class="question-label">Question</div>
+            <h1 class="question-text">${escapeHtml(node.question || "Please select an option")}</h1>
+            <div class="options">
+              ${optionsHtml}
+            </div>
+          </div>
+        `;
+
+        // Attach click handlers
+        document.querySelectorAll(".option-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const next = btn.dataset.next;
+            if (next && nodes[next]) {
+              history.push(next);
+              currentId = next;
+              render();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          });
+        });
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // ========== NAVIGATION ==========
+    document.getElementById("btn-back").addEventListener("click", () => {
+      if (history.length > 1) {
+        history.pop();
+        currentId = history[history.length - 1];
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("btn-restart").addEventListener("click", () => {
+      history = ["start"];
+      currentId = "start";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // ========== INIT ==========
+    async function init() {
+      try {
+        const res = await fetch(SHEET_CSV_URL);
+        if (!res.ok) throw new Error("Failed to load data");
+        const text = await res.text();
+        const rows = parseCSV(text);
+        nodes = buildNodes(rows);
+
+        if (!nodes["start"]) {
+          throw new Error("Start node not found");
+        }
+
+        render();
+      } catch (err) {
+        console.error(err);
+        document.getElementById("app").innerHTML = `
+          <div class="error">
+            <p>Unable to load the guide right now.</p>
+            <p style="margin-top:12px;font-size:14px;color:#64748b">Please try refreshing the page.</p>
+          </div>
+        `;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
