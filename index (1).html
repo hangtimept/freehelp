@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Free Pain Advice Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --surface-elevated: #243044;
+      --border: #2d3a4f;
+      --text: #e8edf5;
+      --text-muted: #8b9bb4;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      padding: 28px 28px 20px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    /* Progress */
+    .progress {
+      display: flex;
+      gap: 6px;
+      padding: 16px 28px 0;
+    }
+
+    .progress-step {
+      flex: 1;
+      height: 3px;
+      background: var(--border);
+      border-radius: 2px;
+      transition: background 0.35s ease;
+    }
+
+    .progress-step.active {
+      background: var(--accent);
+    }
+
+    .progress-step.done {
+      background: var(--success);
+    }
+
+    /* Content */
+    .content {
+      padding: 28px;
+      min-height: 340px;
+    }
+
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .step-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* Options */
+    .options {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn:active {
+      transform: scale(0.985);
+    }
+
+    .option-btn svg {
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      margin-left: 12px;
+      transition: color 0.2s;
+    }
+
+    .option-btn:hover svg {
+      color: var(--accent);
+    }
+
+    /* Result */
+    .result-hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .result-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--success-soft);
+      color: var(--success);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 24px;
+    }
+
+    .result-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .result-message {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .pdf-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--accent);
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      margin-top: 8px;
+    }
+
+    .pdf-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .pdf-btn:active {
+      transform: scale(0.98);
+    }
+
+    .disclaimer {
+      margin-top: 20px;
+      padding: 14px 16px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      border-radius: 10px;
+      font-size: 0.75rem;
+      color: #d4a017;
+      line-height: 1.5;
+    }
+
+    /* Loading / Error */
+    .loading, .error-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 48px 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .error-state {
+      color: var(--danger);
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 28px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s, transform 0.15s, opacity 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      margin-left: auto;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-elevated);
+      color: var(--text);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    /* Fade animation */
+    .fade-in {
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <h1>Free Pain Advice</h1>
+      <p>Answer a few questions to get a personalized free guide</p>
+    </div>
+
+    <div class="progress" id="progress">
+      <div class="progress-step active" data-step="1"></div>
+      <div class="progress-step" data-step="2"></div>
+      <div class="progress-step" data-step="3"></div>
+    </div>
+
+    <div class="content" id="content">
+      <div class="loading">
+        <div class="spinner"></div>
+        <span>Loading your guide…</span>
+      </div>
+    </div>
+
+    <div class="footer">
+      <button class="btn btn-secondary" id="backBtn" disabled>Back</button>
+      <button class="btn btn-secondary" id="restartBtn">Start Over</button>
+    </div>
+  </div>
+
+  <script>
+    // ========== CONFIG ==========
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1AytlWA1oeXlny_0liQl7NNq96fv1Hiv8sTxtEm3WTCE/gviz/tq?tqx=out:csv&sheet=Data";
+
+    // ========== STATE ==========
+    let nodes = {};
+    let history = ["start"];
+    let currentId = "start";
+
+    // ========== CSV PARSER ==========
+    function parseCSV(text) {
+      const rows = [];
+      let current = [];
+      let inQuotes = false;
+      let field = "";
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"' && inQuotes && next === '"') {
+          field += '"';
+          i++;
+        } else if (char === '"') {
+          inQuotes = !inQuotes;
+        } else if (char === ',' && !inQuotes) {
+          current.push(field);
+          field = "";
+        } else if ((char === '\n' || char === '\r') && !inQuotes) {
+          if (field || current.length) {
+            current.push(field);
+            rows.push(current);
+          }
+          current = [];
+          field = "";
+          if (char === '\r' && next === '\n') i++;
+        } else {
+          field += char;
+        }
+      }
+      if (field || current.length) {
+        current.push(field);
+        rows.push(current);
+      }
+      return rows;
+    }
+
+    function buildNodes(rows) {
+      if (rows.length < 2) return {};
+
+      const headers = rows[0].map(h => h.trim().replace(/^"|"$/g, ""));
+      const data = {};
+
+      for (let i = 1; i < rows.length; i++) {
+        const row = rows[i];
+        if (!row[0]) continue;
+
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = (row[idx] || "").trim().replace(/^"|"$/g, "");
+        });
+
+        const id = obj.NodeID;
+        if (!id) continue;
+
+        if (!data[id]) {
+          data[id] = {
+            id,
+            type: obj.Type || "question",
+            question: obj.QuestionText || "",
+            options: [],
+            pdf: obj.PDFLink || "",
+            resultTitle: obj.ResultTitle || "",
+            resultMessage: obj.ResultMessage || ""
+          };
+        }
+
+        for (let n = 1; n <= 5; n++) {
+          const text = obj[`Option${n}Text`];
+          const next = obj[`Option${n}Next`];
+          if (text && next) {
+            if (!data[id].options.some(o => o.text === text)) {
+              data[id].options.push({ text, next });
+            }
+          }
+        }
+
+        if (obj.QuestionText) data[id].question = obj.QuestionText;
+        if (obj.PDFLink) data[id].pdf = obj.PDFLink;
+        if (obj.ResultTitle) data[id].resultTitle = obj.ResultTitle;
+        if (obj.ResultMessage) data[id].resultMessage = obj.ResultMessage;
+        if (obj.Type) data[id].type = obj.Type;
+      }
+
+      return data;
+    }
+
+    // ========== RENDER ==========
+    function updateProgress() {
+      const steps = document.querySelectorAll(".progress-step");
+      const depth = history.length;
+
+      steps.forEach((el, i) => {
+        el.classList.remove("active", "done");
+        if (i + 1 < depth) el.classList.add("done");
+        else if (i + 1 === depth) el.classList.add("active");
+      });
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function render() {
+      const content = document.getElementById("content");
+      const node = nodes[currentId];
+      const backBtn = document.getElementById("backBtn");
+
+      if (!node) {
+        content.innerHTML = `<div class="error-state">Something went wrong.<br>Please start over.</div>`;
+        return;
+      }
+
+      updateProgress();
+      backBtn.disabled = history.length <= 1;
+
+      if (node.type === "result") {
+        content.innerHTML = `
+          <div class="fade-in">
+            <div class="result-hero">
+              <div class="result-icon">✓</div>
+              <div class="result-title">${escapeHtml(node.resultTitle || "Your Free Guide")}</div>
+              <div class="result-message">${escapeHtml(node.resultMessage || "Here is a free resource tailored to your symptoms.")}</div>
+            </div>
+            <a class="pdf-btn" href="${escapeHtml(node.pdf)}" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              Download Free PDF Guide
+            </a>
+            <div class="disclaimer">
+              <strong>Important:</strong> This tool provides general educational information only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified healthcare provider.
+            </div>
+          </div>
+        `;
+      } else {
+        const optionsHtml = node.options.map(opt => `
+          <button class="option-btn" data-next="${escapeHtml(opt.next)}">
+            <span>${escapeHtml(opt.text)}</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18l6-6-6-6"/>
+            </svg>
+          </button>
+        `).join("");
+
+        content.innerHTML = `
+          <div class="fade-in">
+            <div class="step-title">${escapeHtml(node.question || "Please select an option")}</div>
+            <div class="step-desc">Select the option that best matches your situation</div>
+            <div class="options">
+              ${optionsHtml}
+            </div>
+          </div>
+        `;
+
+        document.querySelectorAll(".option-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const next = btn.dataset.next;
+            if (next && nodes[next]) {
+              history.push(next);
+              currentId = next;
+              render();
+            }
+          });
+        });
+      }
+    }
+
+    // ========== NAVIGATION ==========
+    document.getElementById("backBtn").addEventListener("click", () => {
+      if (history.length > 1) {
+        history.pop();
+        currentId = history[history.length - 1];
+        render();
+      }
+    });
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      history = ["start"];
+      currentId = "start";
+      render();
+    });
+
+    // ========== INIT ==========
+    async function init() {
+      try {
+        const res = await fetch(SHEET_CSV_URL);
+        if (!res.ok) throw new Error("Failed to load data");
+        const text = await res.text();
+        const rows = parseCSV(text);
+        nodes = buildNodes(rows);
+
+        if (!nodes["start"]) throw new Error("Start node not found");
+
+        render();
+      } catch (err) {
+        console.error(err);
+        document.getElementById("content").innerHTML = `
+          <div class="error-state">
+            Unable to load the guide right now.<br>
+            <span style="color:var(--text-muted);font-size:0.85rem;margin-top:8px;display:block">Please try refreshing the page.</span>
+          </div>
+        `;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
